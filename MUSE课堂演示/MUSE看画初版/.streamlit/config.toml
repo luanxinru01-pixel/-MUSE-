@@ -1,0 +1,12 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+# 这组配色是为单画课堂改作添加的。老师提供的 ZIP 没有项目主题文件。
+[theme]
+base = "light"
+primaryColor = "#705340"
+backgroundColor = "#FBF9F4"
+secondaryBackgroundColor = "#F0EDE4"
+textColor = "#25352E"

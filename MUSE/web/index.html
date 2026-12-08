@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ee"><link rel="icon" href="data:,">
+<title>MUSE · 美术馆探索</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/frame.css"><link rel="stylesheet" href="/museum.css"><link rel="stylesheet" href="/guide-settings.css"><script src="/guide-settings.js" defer></script><script src="/looking-dialogue.js" defer></script><script src="/museum.js" defer></script><script src="/frame.js" defer></script><link rel="stylesheet" href="/exhibition.css"><script src="/exhibition.js" defer></script><link rel="stylesheet" href="/room.css"><script src="/room.js" defer></script><script src="/studio.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">跳到展览内容</a>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="icon-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></symbol>
+<symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></symbol>
+<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="10.5" cy="6" r="2.4"/><circle cx="15.5" cy="12" r="2.4"/><circle cx="8.5" cy="18" r="2.4"/></symbol>
+<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="icon-back" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12"/></symbol>
+<symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+<symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+<symbol id="icon-folio" viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H5zM8 9h9m-9 4h9m-9 4h5"/></symbol>
+<symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 15 2-5 5-2-3 6z"/></symbol>
+</defs></svg>
+<header><div class="header-inner">
+<a class="brand" href="#collection" aria-label="MUSE 展厅首页"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>MUSE</a>
+<nav aria-label="主导航"><button id="nav-guide" aria-current="page">看画</button><button id="nav-record">我的笔记</button></nav>
+<button id="settings-open" class="settings-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-settings"/></svg>模型与资料</button>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="museum" aria-label="馆藏导览">
+<div id="museum-browse">
+<section id="museum-feature"><div class="feature-copy"><p>利皮 · 约 1440 年</p><h1 tabindex="-1" id="museum-title">两个人靠得这么近，<br>为什么中间隔着一扇窗？</h1><button class="primary" id="museum-enter">一起看《窗边的双人肖像》　→</button></div><img src="/art/436896.jpg" alt="盛装女子侧身站在屋内，男子从窄窗望进来。"></section>
+<div class="museum-head"><div><h2>挑一幅自己喜欢的画</h2><p id="museum-total">大都会艺术博物馆开放馆藏</p></div><div class="museum-actions"><button id="nav-studio">我的小展　↗</button><button id="museum-random">随意挑一幅</button></div></div>
+<form id="museum-search"><label class="sr" for="museum-query">搜索馆藏</label><input type="search" id="museum-query" maxlength="250" placeholder="输入作品、画家或画面线索"><button class="primary">找画</button><details class="museum-search-options"><summary>搜索选项</summary><label class="museum-sem"><input id="museum-semantic" type="checkbox"> OpenAI 语义搜索（使用 API 额度）</label></details></form>
+<div id="museum-shortcuts" aria-label="从一个主题开始"></div><p id="museum-results-info" role="status"></p>
+<div id="museum-cards"></div><div class="museum-pages"><button id="museum-prev">上一页</button><span id="museum-page"></span><button id="museum-next">下一页</button></div></div>
+<div id="museum-view" hidden>
+<div class="museum-head"><div><button id="museum-back">← 返回馆藏</button><h1 tabindex="-1" id="museum-work-title"></h1><p id="museum-meta"></p></div><a id="museum-source" target="_blank" rel="noopener">博物馆作品页 ↗</a></div>
+
+<div id="looking-return" hidden></div>
+<div class="museum-columns"><section class="museum-image-column" aria-label="共同观察原画">
+<div class="museum-easel"><canvas role="img" id="museum-zoom" hidden></canvas><div id="museum-surface" tabindex="0" role="group" aria-label="在画面上点选位置；方向键移动选点，回车确认">
+<img id="museum-image" alt="" draggable="false"><span id="museum-pin-a" hidden>A</span><span id="museum-pin-b" hidden>B</span></div></div>
+<div class="painting-caption"><p id="museum-image-status" role="status"></p><button id="museum-whole" hidden>看回全画</button></div>
+<details id="museum-colors"><summary>比较画里的两处颜色</summary><div class="museum-actions"><button id="museum-start">找一组颜色对照</button><button id="museum-correct" aria-pressed="false" hidden>我来选第二处</button><button id="museum-compare" hidden>聊聊这两处颜色</button></div>
+<div id="museum-pair" hidden><figure><canvas id="museum-a" role="img"></canvas><figcaption id="museum-a-label"></figcaption></figure><figure><canvas id="museum-b" role="img"></canvas><figcaption id="museum-b-label"></figcaption></figure></div></details>
+<div class="reading-actions"><button id="museum-clue" hidden></button><button id="museum-background">画家与时代</button><button id="museum-exhibit">把这幅画加入小展</button></div>
+<section id="museum-wind" hidden aria-label="柏树与风的取景实验">
+<button type="button" id="wind-open" aria-expanded="false" aria-controls="wind-body">如果画里少了那棵柏树呢？</button>
+<div id="wind-body" hidden>
+<figure><canvas id="wind-image" role="img"></canvas><figcaption id="wind-caption" aria-live="polite"></figcaption></figure>
+<div class="museum-actions"><button type="button" id="wind-toggle"></button><button type="button" id="wind-point" aria-pressed="false">在原画上选自己的细节</button></div>
+<div id="wind-choices" hidden><p>把右边放回画里，你对风的感觉有什么变化？</p>
+<div class="museum-actions"><button type="button" data-wind="still">画面稳下来了一点</button><button type="button" data-wind="windy">风反而更明显了</button><button type="button" data-wind="own">我想自己说</button></div></div>
+<details id="wind-letter"><summary>梵高自己怎样看柏树？</summary><p>1889 年 6 月 25 日，梵高写信给弟弟提奥，把柏树的线条和比例比作埃及方尖碑。他还写到，在阳光照亮的风景里，这一块深色很难画准。<a href="https://vangoghletters.org/vg/letters/let783/translation.html" target="_blank" rel="noopener">读第 783 封信 ↗</a></p></details>
+</div></section>
+
+
+</section><section class="museum-talk" aria-label="与 MUSE 看画">
+<details class="reading-lead" id="looking-overview" open><summary><h2 id="museum-reading-title">先看整幅画</h2></summary><p id="museum-intro"></p></details>
+<div id="looking-topic" class="looking-topic" hidden><span>正在讨论</span><p id="looking-anchor"></p><button id="looking-scope" hidden type="button"></button><button id="looking-new" type="button">换个问题</button></div>
+<div id="looking-starters" class="looking-choices" aria-label="从这个问题开始"></div>
+<div id="museum-thread" aria-live="polite"></div>
+<div id="looking-next" class="looking-choices" aria-label="接着探索" hidden></div>
+<form id="museum-form"><div id="looking-compose-mode" hidden><span>说说你不同意哪一点，以及你看到的线索。</span><button type="button" id="looking-cancel-mode">取消</button></div><label class="sr" for="museum-input">告诉 MUSE 你的想法</label><textarea rows="2" maxlength="650" id="museum-input" placeholder="你想到了什么？也可以直接问。"></textarea><div class="museum-actions"><button type="button" id="museum-mic"><span>语音输入</span></button><button type="button" id="museum-save">记到笔记里</button><button type="submit" id="museum-send" class="primary">发送</button></div><p id="museum-mic-msg" class="hint" hidden></p></form>
+<p id="museum-feedback" role="status"></p>
+<details id="looking-history" hidden><summary>这幅画聊过的问题</summary><div></div></details>
+<details id="museum-more"><summary>更多看法与资料</summary><div class="museum-actions"><button id="museum-related">找一幅画放在旁边看</button><button id="museum-frame">给自己的取景起个名字</button><button id="museum-classic" hidden>听专题讲解</button></div>
+
+<details><summary>查看画面描述的来源</summary><p id="museum-evidence"></p></details></details>
+</section></div></div></section>
+<section id="frame-room" hidden aria-labelledby="frame-question">
+<div class="frame-heading">
+  <div><h1 id="frame-question" tabindex="-1">只留下她，这还是一幅订婚肖像吗？</h1><p id="frame-overview"></p></div>
+  <label class="frame-work-choice">换一幅原作<select id="frame-work"></select></label>
+</div>
+<div class="frame-layout">
+  <section class="frame-original" aria-label="在原作上取景">
+    <div class="frame-mat"><div id="frame-surface">
+      <img id="frame-original-image" alt="" draggable="false">
+      <div id="frame-outline" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div></div>
+    <div class="frame-original-info"><div><h2 id="frame-work-title"></h2><p id="frame-credit"></p></div><div><button id="frame-guide">和 MUSE 聊这幅画</button><a id="frame-source" target="_blank" rel="noopener">馆藏出处 ↗</a></div></div>
+    <div class="frame-tools"><p>在原画上拖出一个画框，或试试下面的取景。</p><div id="frame-presets"></div>
+      <details id="frame-adjust"><summary>微调四条边</summary><div id="frame-sliders"></div></details></div>
+  </section>
+  <section class="frame-desk" aria-label="我的取景与 MUSE 的提议">
+    <div class="frame-print"><div class="frame-print-image"><canvas id="frame-preview" role="img"></canvas></div>
+      <label for="frame-title">给你的取景起个名字</label><input id="frame-title" maxlength="65" placeholder="无题" autocomplete="off"></div>
+    <div class="frame-actions"><button class="primary" id="frame-invite">让 MUSE 换个角度</button><button id="frame-save">收入观展记录</button></div>
+    <div id="frame-response" hidden>
+      <h3 id="frame-response-title"></h3><canvas id="frame-alternate" role="img"></canvas>
+      <p id="frame-reading"></p><div class="frame-actions"><button id="frame-adopt">用这个画框试试</button><button id="frame-stay">保留我的取景</button></div>
+    </div>
+    <p id="frame-feedback" role="status"></p><button id="frame-open-record" hidden>查看我的观展记录</button>
+  </section>
+</div></section>
+<section id="studio" aria-label="我的展览" hidden>
+<section id="exhibition" aria-labelledby="show-heading">
+<div class="show-heading"><div><button id="show-back" class="show-link">← 回到看画</button><h1 tabindex="-1" id="show-heading">我的小展</h1></div><button id="show-preview" hidden>预览展览　↗</button></div>
+<div id="show-edit">
+<article id="room-feature"><div class="room-poster"><img src="/art/room-cover.jpg" alt="从前厅可望见石拱之后的第二幅画"></div><div class="room-feature-copy"><p>双画展 · 利皮与梅曲</p><h2>窗的两边</h2><p>一扇窗把两个人隔开。另一扇窗前，一根书带垂到了我们这一侧。你觉得自己站在哪里？</p><button id="room-sample" class="primary">走进这间展厅　↗</button></div></article>
+<div class="show-brief"><form id="show-form"><label for="show-theme">你想把什么放在一起看？</label><textarea id="show-theme" rows="2" maxlength="180" placeholder="比如：城市睡着以后，水面上还有谁？"></textarea><div id="show-starters" class="museum-actions"></div><button id="show-propose" type="submit" class="primary">按主题找画</button></form>
+<div id="show-cover" aria-hidden="true"><img src="/art/437073.jpg" alt=""><img src="/art/436839.jpg" alt=""></div></div>
+<p id="show-status" role="status"></p>
+<div id="show-draft" hidden><div class="show-tools"><h2>我的展墙</h2><div class="room-edit-tools"><button id="show-add">加一幅画</button><button class="primary" id="room-enter">进入我的 3D 展厅　↗</button></div></div><div class="show-wall" id="show-wall"></div>
+<div class="show-writing"><label for="show-name">展名</label><input id="show-name" maxlength="100"><label for="show-text">给观众的开场白</label><textarea id="show-text" rows="3" maxlength="1000" placeholder="为什么希望观众按这个顺序看？"></textarea><button id="show-write">请 MUSE 按当前顺序拟一版</button><div id="show-text-offer" hidden><p id="show-text-proposal"></p><button id="show-accept">用这段作开场白</button></div></div></div>
+<section id="show-picker" hidden><div class="show-tools"><h2 id="show-picker-label">候选作品</h2><button id="show-picker-close">收起</button></div>
+<form id="show-search-form"><label class="sr" for="show-search">换一个选画线索</label><input id="show-search" maxlength="180" placeholder="换个线索找画，例如雨中的街道"><button>找画</button></form>
+<div id="show-choices"></div></section>
+<p class="show-legacy"><button class="show-link" id="show-legacy">打开原有的双画与语音展签　↗</button></p></div>
+<div id="show-visit" hidden><p id="show-opening"></p><div id="show-gallery" class="show-wall"></div><div class="museum-actions"><button id="room-visit" class="primary">进入 3D 展厅　↗</button><button id="show-walk">按顺序看　→</button><button id="show-read">听展览</button><button id="show-export">保存展览网页</button><button id="show-revise">回去编辑</button></div><p id="show-visit-status" role="status"></p></div>
+<dialog id="show-tour" aria-labelledby="show-tour-name"><div class="show-tools"><span id="show-tour-position"></span><button id="show-tour-close">回到展墙</button></div><div id="show-tour-picture"></div><h2 id="show-tour-name" tabindex="-1"></h2><small id="show-tour-meta"></small><p id="show-tour-caption"></p><div class="show-tools"><button id="show-tour-prev">上一幅</button><button id="show-tour-next" class="primary">下一幅　→</button></div></dialog>
+</section>
+<section id="gallery-room" hidden aria-labelledby="room-title">
+<div class="room-head"><div><button id="room-exit" class="show-link">← 回到我的小展</button><h1 id="room-title" tabindex="-1"></h1></div><p id="room-size"></p><button id="room-settings-open" type="button" aria-haspopup="dialog">模型与资料</button></div>
+<div class="room-layout">
+<div class="room-stage"><div id="room-scene"></div><div id="room-flat" hidden></div><div class="room-orbit"><button id="room-overview">看全厅</button><button id="room-advance" aria-label="往前走">前进 ↑</button><button id="room-retreat" aria-label="向后退">后退 ↓</button></div></div>
+<aside id="room-talk" hidden aria-labelledby="room-art-title">
+<div class="room-talk-head"><span id="room-artist"></span><button type="button" id="room-fold" aria-label="收起作品面板">×</button></div>
+<h2 id="room-art-title" tabindex="-1"></h2><p id="room-label"></p>
+<div id="room-scope-line"><strong id="room-scope"></strong><button type="button" id="room-solo" hidden>只聊眼前这幅</button></div>
+<div id="room-topic-line" hidden><div id="room-anchor"></div><button type="button" id="room-new">换个问题</button></div>
+<details id="room-topics" hidden><summary>找回之前的问题</summary><div></div></details>
+<div id="room-thread" role="log" aria-label="看画对话" aria-live="polite" aria-relevant="additions"></div>
+<figure id="room-detail" hidden><canvas role="img"></canvas><figcaption></figcaption><button type="button" id="room-detail-back">看回整幅</button></figure>
+<div id="room-options" class="room-options" aria-label="看画的下一步">
+<button type="button" id="room-overall">这幅画想表达什么？</button><button type="button" id="room-compare"></button>
+<button type="button" id="room-follow" hidden></button><button type="button" id="room-inspect" hidden></button>
+<button type="button" id="room-to-peer" hidden></button><button type="button" id="room-light">哪幅更暗？</button></div>
+<div id="room-discuss" hidden><button type="button" id="room-evidence">看看依据</button><button type="button" id="room-challenge">我有不同看法</button><button type="button" id="room-revisit">回到原问题</button></div>
+<form id="room-form"><label for="room-question" id="room-prompt">你想问什么？</label><textarea id="room-question" maxlength="650" rows="2" placeholder="写下你的问题或观察"></textarea><button class="primary">发送</button></form>
+<div id="room-footer"><button type="button" id="room-save" hidden>记下这段对话</button><button type="button" id="room-notes" hidden>查看我的笔记</button></div>
+<p id="room-state" role="status"></p><button type="button" id="room-retry" hidden>重试刚才的问题</button>
+</aside></div>
+<div class="room-index"><p id="room-help">拖动画面转头，WASD 移动。点画靠近，也可以在这里选画。</p><div id="room-stops" aria-label="选择要走近的作品"></div></div>
+</section><div id="classic-studio" hidden><button class="show-link" id="classic-back">← 我的展墙</button>
+<div class="studio-heading"><div class="eyebrow"><span class="hair"></span>MUSE 策展室</div>
+<h1 id="studio-title" tabindex="-1">第二幅，挂什么？</h1><p id="studio-intro">两个人隔窗相望。墙上还剩一个位置，你想让谁出现在他们身旁？</p></div>
+<div class="studio-layout">
+<section class="wall-card" aria-label="我的双画展墙">
+<div class="wall" id="diptych"><figure><div class="mount"><img id="wall-first" alt=""></div><figcaption id="first-name"></figcaption></figure>
+<figure><div class="mount"><div id="vacancy"><span aria-hidden="true">＋</span><span>第二幅待挂</span></div><img id="wall-other" alt="" hidden></div><figcaption id="other-name">空展位</figcaption></figure></div>
+<div class="wall-caption"><div><div class="eyebrow" id="wall-kicker">已挂作品</div><h2 id="wall-title">窗边的双人肖像</h2></div><p id="wall-text"></p>
+<div id="wall-controls"><button id="listen-wall"><svg><use href="#icon-sound"/></svg><span>听第一幅</span></button><button id="scale-wall" aria-pressed="false" hidden>按原作比例试挂</button><button id="opposite" hidden>同一组，换个读法</button></div>
+<p id="scale-description" class="hint" hidden></p><audio id="studio-player" controls hidden aria-label="这组作品的语音展签"></audio></div></section>
+<section class="studio-desk" aria-labelledby="desk-title"><h2 id="desk-title" tabindex="-1">试挂一幅画</h2>
+<div id="choose-panel"><p class="desk-hint">点一下换到墙上。两幅都试过，再决定也可以。</p><div id="candidates"></div>
+<details id="studio-idea"><summary>说个想法，请 MUSE 帮我配画</summary><form id="idea-form">
+<label for="idea-input">想让下一位观众注意什么？</label><textarea id="idea-input" rows="2" maxlength="180" placeholder="比如，我想给一个最近常常独处的朋友看。"></textarea>
+<div class="small-actions"><button type="button" id="idea-mic">语音输入</button><button type="submit" id="suggest">请 MUSE 提议</button></div></form>
+<p class="hint studio-mic-msg" id="idea-mic-msg" hidden></p><div id="suggestion" hidden><p id="suggestion-text"></p><button id="try-suggestion">试挂这个提议</button></div></details>
+<button class="primary studio-primary" id="keep-pair" disabled>留下这组，写展签 <svg><use href="#icon-arrow"/></svg></button></div>
+<div id="sign-panel" hidden><p class="desk-hint">下一位观众听完两幅画，最后听到的就是这句话。</p>
+<label for="ending">你的最后一句</label><textarea rows="3" id="ending" maxlength="180"></textarea>
+<div class="small-actions"><button id="ending-mic">语音输入</button><button id="use-draft">采用 MUSE 拟的结尾</button></div><p class="hint studio-mic-msg" id="ending-mic-msg" hidden></p>
+<p id="draft-line" class="sample-line"></p>
+<button id="open-exhibit" class="primary studio-primary">开场，听我的展览 <svg><use href="#icon-play"/></svg></button><button class="text-action" id="change-pair">再试试另一幅</button></div>
+<div id="guest-panel" hidden><p class="desk-hint">策展人留下的最后一句</p><blockquote id="guest-quote"></blockquote>
+<button class="primary studio-primary" id="guest-play"><svg><use href="#icon-play"/></svg>从头听展</button><button id="save-audio">保存语音展签 (.m4a)</button>
+<button class="text-action" id="back-edit">回到策展台修改</button></div>
+</section></div><div class="studio-foot"><span>原作来自大都会艺术博物馆开放馆藏</span><div id="studio-sources"></div></div></div></section>
+<section id="guide" hidden>
+<div class="exhibit-head"><div><div class="eyebrow"><span class="hair"></span>大都会艺术博物馆开放馆藏 <span class="middot">/</span> 虚拟展览</div><h1>一扇窗，一面镜</h1>
+<p class="subtitle">从窗框、目光与倒影，探索三幅画里的人物关系。</p></div>
+<div class="work-switch"><label for="work-select">选择作品</label><select id="work-select"></select></div></div>
+<a class="jump" href="#guide-title">跳到 MUSE 带看 ↓</a>
+<div class="columns">
+<section class="art-card" aria-labelledby="art-title">
+<div class="mat">
+<span id="plate" aria-hidden="true"></span>
+<div class="picture"><img id="art-image" alt=""><div id="hotspots"></div></div>
+</div>
+<div class="art-label"><div class="eyebrow">当前作品</div><h2 id="art-title"></h2><p id="art-meta"></p><a id="art-source" target="_blank" rel="noopener">馆藏出处 ↗</a></div>
+<div class="region-section"><h3>探索画面局部</h3><ul id="regions" class="regions"></ul><button id="guide-frame">给这幅画换个画框</button></div>
+</section>
+<section class="guide-card" aria-labelledby="guide-title">
+<div class="guide-top"><div class="guide-symbol" aria-hidden="true"><svg><use href="#icon-compass"/></svg></div><h2 id="guide-title" tabindex="-1">MUSE 带看</h2><span id="mode-label"></span></div>
+<div class="guide-body"><div class="eyebrow" id="reply-label">整幅画</div>
+<blockquote id="visitor-remark" hidden></blockquote>
+<figure id="detail-view" hidden><canvas id="detail-image" role="img"></canvas><figcaption id="detail-caption"></figcaption></figure>
+<div id="reply"></div><p id="clue" class="clue" hidden></p><div id="sources" class="sources"></div>
+<div id="portrait-entry" hidden><h3>你第一眼注意到什么？</h3><div id="first-impressions"></div></div>
+<div id="detail-controls" hidden><button id="toggle-detail" aria-controls="detail-view">收起局部</button><button id="explain-detail">为什么这么说？</button><button id="find-companion">按这条线索找另一幅</button></div>
+<div class="playback"><button id="next" class="primary"><svg><use href="#icon-play"/></svg><span>开始带看</span></button><button id="pause"><svg><use href="#icon-pause"/></svg>暂停</button><button id="back"><svg><use href="#icon-back"/></svg>回到刚才</button></div>
+<div class="topics"><button id="artist">作者与时代</button><button id="compare">比较作品</button><button id="replay"><svg><use href="#icon-sound"/></svg>朗读本段</button></div></div>
+<form id="ask-form"><label for="question">你怎么看？</label><textarea id="question" maxlength="1000" rows="2" placeholder="写一句感觉，或问一个问题。"></textarea>
+<div class="compose-bar"><button id="mic-btn" type="button"><svg><use href="#icon-mic"/></svg><span>语音输入</span></button><button id="note" type="button">记下发现</button><button id="send" class="send" type="submit">告诉 MUSE <svg><use href="#icon-arrow"/></svg></button></div>
+<p id="mic-msg" class="hint" hidden></p></form>
+<details id="transcript"><summary>本次导览对话</summary><ol id="history"></ol></details>
+</section></div>
+<div class="exhibit-foot"><span>馆藏图像由 The Metropolitan Museum of Art 开放提供</span><button id="finish"><svg><use href="#icon-folio"/></svg>结束并查看记录</button></div>
+</section>
+<section id="record" hidden><div class="exhibit-head"><div><div class="eyebrow"><span class="hair"></span>MUSE</div><h1 tabindex="-1" id="record-title">我的看画笔记</h1><p id="record-count" class="subtitle"></p></div>
+<button id="export">导出为文本 ↓</button></div><div id="record-body"></div><button id="return-guide" class="primary">去选一幅画</button> <button id="new-visit">开始新的参观</button></section>
+<div id="status" role="status" aria-live="polite" class="sr"></div>
+<div id="notice" role="alert" hidden></div>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+<div class="dialog-head"><h2 id="settings-title">模型与资料</h2><form method="dialog"><button value="close" aria-label="关闭设置">关闭</button></form></div>
+<section class="guide-pref-section" aria-labelledby="guide-model-heading">
+<h3 id="guide-model-heading">看画对话</h3>
+<label for="guide-provider">回答问题的模型</label>
+<select id="guide-provider">
+<option value="default">MUSE 内置导览</option><option value="local">本机模型 · 选择已安装的 Qwen</option><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option><option value="ollama">Ollama · 本机模型</option><option value="legacy">已配置的馆藏 OpenAI 读图</option>
+</select>
+<p id="guide-sharing" class="hint"></p>
+<div id="guide-model-fields" hidden>
+<label for="guide-model-id" id="guide-model-label">模型 ID</label>
+<select id="guide-local-model" aria-label="已安装的本机模型" hidden></select><div class="guide-model-line"><input id="guide-model-id" maxlength="100" list="guide-model-suggestions" autocomplete="off" spellcheck="false"><datalist id="guide-model-suggestions"></datalist><button type="button" id="guide-model-list" hidden>读取本机模型</button></div>
+<p id="guide-model-status" role="status" class="hint"></p>
+</div>
+<div id="guide-key-fields" hidden><label for="guide-api-key" id="guide-key-label">API 密钥</label><input id="guide-api-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="留空可使用本机已配置的密钥"><p class="hint">输入的密钥只在当前页面有效。</p></div>
+</section>
+<section class="guide-pref-section" aria-labelledby="guide-library-heading">
+<h3 id="guide-library-heading">我的资料库</h3>
+<label class="check"><input type="checkbox" id="guide-use-library"> 提问时检索我的资料</label>
+<p class="hint" id="guide-file-types">支持 TXT、MD、DOCX 和含文字层的 PDF，每个文件最多 8 MiB。文件在本机建立索引。</p>
+<div class="guide-file-line"><input type="file" id="guide-file" accept=".txt,.md,.pdf,.docx" aria-label="选择要加入资料库的文件" aria-describedby="guide-file-types"><button type="button" id="guide-import">加入资料库</button></div>
+<ul id="guide-documents" aria-label="已导入的资料"></ul><p id="guide-library-status" class="hint" role="status"></p>
+</section>
+<details id="guide-more-settings"><summary>朗读与专题讲解</summary><label class="check"><input type="checkbox" id="speak-auto"> 自动朗读新的导览回复</label>
+<div id="classic-settings"><label for="mode">专题讲解的问答模式</label><select id="mode"><option value="local">本地 Qwen · 识别问题并选择馆藏工具</option><option value="cards">馆藏导览 · 按线索和关键词探索</option><option value="cloud">OpenAI · 结合原画自由追问</option></select>
+<div id="cloud-options" hidden><p class="hint">提问时会向 OpenAI 发送当前原画、问题和最近几轮对话。密钥仅在当前页面使用。</p><label for="api-key">OpenAI Platform API Key</label><input id="api-key" type="password" autocomplete="off" spellcheck="false"><label for="model">模型名称</label><input id="model" value="gpt-4o-mini" spellcheck="false"></div>
+</div></details><p id="guide-settings-error" role="alert"></p><button id="settings-save" class="primary">保存设置</button></dialog>
+<dialog id="topics-dialog"><div class="dialog-head"><h2 id="topic-title"></h2><form method="dialog"><button>关闭</button></form></div><div id="topic-list"></div></dialog>
+<dialog id="reset-dialog"><h2>开始新的参观？</h2><p class="hint">这会清空此浏览器里的本次记录。想保留它，可以先返回记录页导出文本。</p><div class="playback"><form method="dialog"><button autofocus>保留记录</button></form><button id="reset-confirm" class="primary">清空并重新开始</button></div></dialog>
+</body></html>
